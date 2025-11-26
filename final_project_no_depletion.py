@@ -71,9 +71,6 @@ def run_openmc_from_sample(sample):
     settings.particles = 2000
     settings.run_mode = "eigenvalue"
 
-    # Source.
-    settings.source = openmc.Source()
-
     # Run model.
     model = openmc.Model(geometry, materials, settings)
     statepoint_path = model.run()
@@ -137,7 +134,7 @@ print(f"Number of OpenMC runs = {len(samples)}")
 
 # 1) keff vs radius
 plt.figure()
-plt.scatter(input_vectors[:, 3], keff_values)
+plt.scatter(input_vectors[:, 3], keff_means)
 plt.xlabel("Radius [cm]")
 plt.ylabel("k_eff")
 plt.title("Quadrature points: k_eff vs radius")
@@ -146,7 +143,7 @@ plt.tight_layout()
 
 # 2) keff vs Pu-240 fraction
 plt.figure()
-plt.scatter(input_vectors[:, 0], keff_values)
+plt.scatter(input_vectors[:, 0], keff_means)
 plt.xlabel("Pu-240 mass fraction [-]")
 plt.ylabel("k_eff")
 plt.title("Quadrature points: k_eff vs Pu-240 fraction")

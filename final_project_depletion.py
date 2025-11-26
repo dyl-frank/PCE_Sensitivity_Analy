@@ -76,44 +76,23 @@ def run_openmc_from_sample(sample, chain_file="chain_endfb80_sfr.xml"):
 
     # Depletion.
     materials = openmc.Materials([plutonium])
-    depletion_model = openmc.Model(geometry, materials, settings)
 
     # CoupledOperator + PredictorIntegrator.
-    operator = openmc.deplete.CoupledOperator(
-        depletion_model,
-        chain_file=chain_file,
-        normalization_mode="fission-q",
-        reduce_chain_level=2
-    )
+    depletion_model = openmc.Model(geometry=geometry, settings=settings)
+    operator = openmc.deplete.CoupledOperator(depletion_model, chain_file=chain_file)
     timesteps = [age_years]
-    integrator = openmc.deplete.CF4Integrator(
-        operator,
-        timesteps,
-        source_rates=[0.0],
-        timestep_units="a",
-    )
+    integrator = openmc.deplete.CF4Integrator(operator, timesteps, power=1.0, timestep_units='d')
     integrator.integrate()
 
     # Read results.
     results = openmc.deplete.Results("depletion_results.h5")
-    last_step = results[-1]
-    mat_id_key = str(plutonium.id)
-    plutonium_decayed = last_step.get_material(mat_id_key)
-
-    # Rebuild geometry using the decayed material.
-    sphere = openmc.Sphere(r=radius_cm, boundary_type="vacuum")
-    cell = openmc.Cell(fill=plutonium_decayed, region=-sphere)
-    universe = openmc.Universe(cells=[cell])
-    depleted_geometry = openmc.Geometry(universe)
-    depleted_materials = openmc.Materials([plutonium_decayed])
-    model = openmc.Model(depleted_geometry, depleted_materials, settings)
-    statepoint_path = model.run()
+    time, keff = results.get_keff()
+    print(f"{keff[-1][0]} +/- {keff[-1][1]}")
 
     # Extract data.
-    sp = openmc.StatePoint(statepoint_path)
     result = {
-        "keff_mean": float(sp.keff.n),
-        "keff_std": float(sp.keff.s),
+        "keff_mean": float(keff[0][-1]),
+        "keff_std": float(keff[1][-1]),
         "weight": float(sample["weight"]),
         "sample": sample,
     }

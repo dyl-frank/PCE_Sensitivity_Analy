@@ -21,7 +21,7 @@ import openmc
 import openmc.deplete
 
 
-def generate_lhs_samples(n_samples, mu_age, sigma_age, mu_conc, sigma_conc, mu_den, sigma_den):
+def generate_lhs_samples(n_samples, mu_age, sigma_age, mu_conc, sigma_conc, mu_den, sigma_den, seed=None):
     """
     Generate Latin Hypercube Samples for uncertainty quantification.
     
@@ -37,12 +37,22 @@ def generate_lhs_samples(n_samples, mu_age, sigma_age, mu_conc, sigma_conc, mu_d
         Mean Pu-240 fraction
     sigma_conc : float
         Standard deviation of Pu-240 fraction
+    mu_den : float
+        Mean density in g/cm3
+    sigma_den : float
+        Standard deviation of density in g/cm3
+    seed : int, optional
+        Random seed for reproducibility. If None, uses random seed.
     
     Returns
     -------
     list of dict
         List of sample dictionaries containing parameter values
     """
+    # Set random seed if provided
+    if seed is not None:
+        np.random.seed(seed)
+    
     # Define parameter distributions
     pu240_frac = chaospy.Normal(mu_conc, sigma_conc)
     age_years = chaospy.Normal(mu_age, sigma_age)
@@ -245,6 +255,9 @@ def main():
     sig_dens = 1.0  # g/cm3
     n_samples = 200
     
+    # Set random seed for reproducibility (set to None for random behavior)
+    random_seed = 42
+    
     # Define output path
     outpath = (
         f"./data/N.{n_samples}.Age.{avg_age}_{sig_age}"
@@ -255,42 +268,81 @@ def main():
     os.makedirs("./data", exist_ok=True)
     
     # Generate samples
-    print(f"Generating {n_samples} LHS samples...")
-    samples = generate_lhs_samples(n_samples, avg_age, sig_age, avg_frac_240, sig_frac_240, avg_dens, sig_dens)
+    print(f"Generating {n_samples} LHS samples (seed={random_seed})...")
+    samples = generate_lhs_samples(
+        n_samples, avg_age, sig_age, avg_frac_240, sig_frac_240, avg_dens, sig_dens, seed=random_seed
+    )
     
     # Filter samples
     filtered_samples = filter_samples(samples)
     print(f"Filtered to {len(filtered_samples)} valid samples\n")
     
     # Run OpenMC for each sample
-    data = []
     chain_file = "/home/dfrank/openmc/data/depdata/chain_endfb80_pwr.xml"
-    
-    for idx, sample in enumerate(filtered_samples):
+
+    # Load previous checkpoint if it exists
+    if os.path.exists(outpath):
+        try:
+            print(f"Loading checkpoint from {outpath}")
+            with open(outpath, "rb") as f:
+                data = pkl.load(f)
+            print(f"Resuming from sample {data['last_run'] + 1}/{len(filtered_samples)}")
+            print(f"Previously completed: {len(data['results'])} samples\n")
+        except (EOFError, pkl.UnpicklingError) as e:
+            print(f"WARNING: Checkpoint file corrupted ({e})")
+            # Create backup of corrupted file
+            backup_path = outpath + ".corrupted"
+            os.rename(outpath, backup_path)
+            print(f"Moved corrupted file to {backup_path}")
+            print("Starting fresh...\n")
+            data = {"last_run": -1, "results": []}
+    else:
+        print("No checkpoint found, starting fresh...\n")
+        data = {"last_run": -1, "results": []}
+
+    # Run simulations starting from last completed sample
+    for idx in range(data["last_run"] + 1, len(filtered_samples)):
+        sample = filtered_samples[idx]
+
         print(f"Processing sample {idx + 1}/{len(filtered_samples)}")
         print(f"  Pu-240 fraction: {sample['pu240_frac']:.3f}")
         print(f"  Age: {sample['age_years']:.1f} years")
-        print(f"  density: {sample['density_gcm3']:.1f} years")
-        
+        print(f"  Density: {sample['density_gcm3']:.1f} g/cm3")
+
         try:
             result = run_openmc_from_sample(sample, chain_file=chain_file)
-            data.append(result)
+            data["results"].append(result)
+            data["last_run"] = idx
             print(f"Success\n")
         except Exception as e:
             print(f"ERROR: {e}\n")
             import traceback
             traceback.print_exc()
+            # Save checkpoint even on failure
+            data["last_run"] = idx
+            print(f"Saving checkpoint after error...")
+            temp_path = outpath + ".tmp"
+            with open(temp_path, "wb") as f:
+                pkl.dump(data, f)
+            os.replace(temp_path, outpath)
             continue
     
-        # periodically save results
-        if data:
-            print(f"\nSaving {len(data)} results to {outpath}")
-            with open(outpath, "wb") as f:
-                pkl.dump(data, f)
-            print("Analysis complete!")
-            print(f"\nSuccessfully processed {len(data)}/{len(filtered_samples)} samples")
-        else:
-            print("\nNo successful results to save.")
+        # Periodically save results after each successful run
+        # Use atomic write to prevent corruption
+        temp_path = outpath + ".tmp"
+        print(f"Saving checkpoint ({len(data['results'])} results so far)")
+        with open(temp_path, "wb") as f:
+            pkl.dump(data, f)
+        # Atomic rename (prevents corruption if interrupted)
+        os.replace(temp_path, outpath)
+    
+    # Final summary
+    print(f"\n{'='*60}")
+    print(f"All samples complete!")
+    print(f"Successfully processed: {len(data['results'])}/{len(filtered_samples)} samples")
+    print(f"Results saved to: {outpath}")
+    print(f"{'='*60}")
+
 
 if __name__ == "__main__":
     main()

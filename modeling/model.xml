@@ -3,40 +3,38 @@
   <materials>
     <material id="1" name="Plutonium" depletable="true" volume="381.7035074111598">
       <density units="sum"/>
-      <nuclide name="Ac225" ao="1.8727162897899252e-35"/>
-      <nuclide name="Ac227" ao="2.8113741063991316e-16"/>
-      <nuclide name="Am241" ao="6.662163117149502e-22"/>
-      <nuclide name="Bi209" ao="3.769704649427073e-33"/>
-      <nuclide name="Cf249" ao="5.992388388973436e-22"/>
-      <nuclide name="Cm245" ao="7.469724724527174e-22"/>
-      <nuclide name="He4" ao="6.57660169015685e-05"/>
-      <nuclide name="Np237" ao="2.9944570695934433e-22"/>
-      <nuclide name="Pa231" ao="1.2248081231639321e-12"/>
-      <nuclide name="Pa233" ao="1.0310966143680235e-29"/>
-      <nuclide name="Pb206" ao="4.448309052585158e-21"/>
-      <nuclide name="Pb207" ao="1.0579328547497944e-16"/>
-      <nuclide name="Pb208" ao="8.098392463880724e-21"/>
-      <nuclide name="Pu239" ao="0.04287939041663152"/>
-      <nuclide name="Pu240" ao="0.002179808617743173"/>
-      <nuclide name="Pu241" ao="6.028121846593154e-25"/>
-      <nuclide name="Ra223" ao="4.0121735890932363e-19"/>
-      <nuclide name="Ra224" ao="3.1676700404823422e-24"/>
-      <nuclide name="Ra225" ao="2.7982362340306073e-35"/>
-      <nuclide name="Th227" ao="6.483865697109153e-19"/>
-      <nuclide name="Th228" ao="6.014968189253247e-22"/>
-      <nuclide name="Th229" ao="5.055980546318693e-30"/>
-      <nuclide name="Th231" ao="2.291352260845297e-16"/>
-      <nuclide name="Th232" ao="6.8952129816844976e-12"/>
-      <nuclide name="Tl205" ao="8.712627323998172e-52"/>
-      <nuclide name="U233" ao="8.265627665553328e-26"/>
-      <nuclide name="U235" ao="5.5398977679697326e-05"/>
-      <nuclide name="U236" ao="1.0366935103553545e-05"/>
-      <nuclide name="U237" ao="1.907303784249121e-32"/>
+      <nuclide name="Ac225" ao="3.118504025444153e-35"/>
+      <nuclide name="Ac227" ao="4.28573947812436e-16"/>
+      <nuclide name="Am241" ao="9.036536857517853e-22"/>
+      <nuclide name="Bi209" ao="7.509564799285061e-33"/>
+      <nuclide name="Cf249" ao="8.117508940887438e-22"/>
+      <nuclide name="Cm245" ao="1.0227590475173217e-21"/>
+      <nuclide name="He4" ao="6.887032787049129e-05"/>
+      <nuclide name="Np237" ao="4.1259559008192006e-22"/>
+      <nuclide name="Pa231" ao="1.6906671431437318e-12"/>
+      <nuclide name="Pa233" ao="1.420718519440239e-29"/>
+      <nuclide name="Pb207" ao="1.8782213151677525e-16"/>
+      <nuclide name="Pu239" ao="0.044449014248234296"/>
+      <nuclide name="Pu240" ao="0.00047347844177322255"/>
+      <nuclide name="Pu241" ao="9.424786651215414e-25"/>
+      <nuclide name="Ra223" ao="6.122547072430032e-19"/>
+      <nuclide name="Ra224" ao="8.178070212812277e-25"/>
+      <nuclide name="Ra225" ao="4.657358979022482e-35"/>
+      <nuclide name="Th227" ao="9.89050511545316e-19"/>
+      <nuclide name="Th228" ao="1.5672955632974952e-22"/>
+      <nuclide name="Th229" ao="8.408848190840121e-30"/>
+      <nuclide name="Th231" ao="2.7410605343415464e-16"/>
+      <nuclide name="Th232" ao="1.9951251042987153e-12"/>
+      <nuclide name="Tl205" ao="2.044098125666749e-51"/>
+      <nuclide name="U233" ao="1.130629880025461e-25"/>
+      <nuclide name="U235" ao="6.62709352091865e-05"/>
+      <nuclide name="U236" ao="2.599294193500347e-06"/>
+      <nuclide name="U237" ao="2.9830128014568854e-32"/>
     </material>
   </materials>
   <geometry>
-    <cell id="2" material="1" region="-2" universe="2"/>
-    <surface id="2" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 4.5"/>
+    <cell id="390" material="1" region="-390" universe="390"/>
+    <surface id="390" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 4.5"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>

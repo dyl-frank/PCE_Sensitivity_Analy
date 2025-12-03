@@ -2,10 +2,10 @@
 <materials>
   <material id="1" name="Fuel" depletable="true" volume="1.0">
     <density value="0.04794" units="atom/b-cm"/>
-    <nuclide name="I135" ao="4.782149285266513e-07"/>
-    <nuclide name="U234" ao="0.00030999985175337214"/>
-    <nuclide name="U235" ao="0.029966985669333236"/>
-    <nuclide name="U238" ao="0.9697225362639849"/>
+    <nuclide name="I135" ao="7.837411976754728e-07"/>
+    <nuclide name="U234" ao="0.0003099997570402287"/>
+    <nuclide name="U235" ao="0.02996697651362753"/>
+    <nuclide name="U238" ao="0.9697222399881346"/>
   </material>
   <material id="2" name="Moderator">
     <density value="1.0" units="g/cm3"/>

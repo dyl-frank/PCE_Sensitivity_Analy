@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <geometry>
-  <cell id="1" name="spentFuel" material="1" region="-1193" universe="199"/>
-  <cell id="2" name="moderator" material="2" region="1194 1189 -1190 1191 -1192" universe="199"/>
-  <cell id="3" name="clad" material="3" region="1193 -1194 1189 -1190 1191 -1192" universe="199"/>
-  <surface id="1189" name="minimum x" type="x-plane" boundary="reflective" coeffs="-0.63"/>
-  <surface id="1190" name="maximum x" type="x-plane" boundary="reflective" coeffs="0.63"/>
-  <surface id="1191" name="minimum y" type="y-plane" boundary="reflective" coeffs="-0.63"/>
-  <surface id="1192" name="maximum y" type="y-plane" boundary="reflective" coeffs="0.63"/>
-  <surface id="1193" type="z-cylinder" coeffs="0.0 0.0 0.468"/>
-  <surface id="1194" type="z-cylinder" coeffs="0.0 0.0 0.546"/>
+  <cell id="1" name="spentFuel" material="1" region="-107" universe="18"/>
+  <cell id="2" name="moderator" material="2" region="108 103 -104 105 -106" universe="18"/>
+  <cell id="3" name="clad" material="3" region="107 -108 103 -104 105 -106" universe="18"/>
+  <surface id="103" name="minimum x" type="x-plane" boundary="reflective" coeffs="-0.63"/>
+  <surface id="104" name="maximum x" type="x-plane" boundary="reflective" coeffs="0.63"/>
+  <surface id="105" name="minimum y" type="y-plane" boundary="reflective" coeffs="-0.63"/>
+  <surface id="106" name="maximum y" type="y-plane" boundary="reflective" coeffs="0.63"/>
+  <surface id="107" type="z-cylinder" coeffs="0.0 0.0 0.468"/>
+  <surface id="108" type="z-cylinder" coeffs="0.0 0.0 0.546"/>
 </geometry>

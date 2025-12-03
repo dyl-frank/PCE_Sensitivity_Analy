@@ -21,7 +21,7 @@ import openmc
 import openmc.deplete
 from scipy.constants import N_A
 
-def generate_lhs_samples(n_samples, mu_burnTime, sig_burnTime, mu_iodineAf, sig_iodineAf, mu_powerDens, sig_powerDens, seed=None):
+def generate_lhs_samples(n_samples, mu_burnTime, sig_burnTime, mu_iodineAf, sig_iodineAf, mu_powerDens, sig_powerDens, seed=None, distribution = "Normal"):
     """
     Generate Latin Hypercube Samples for uncertainty quantification.
     
@@ -43,7 +43,8 @@ def generate_lhs_samples(n_samples, mu_burnTime, sig_burnTime, mu_iodineAf, sig_
         Standard power density used for normalization in depletion (W/gHM)
     seed : int, optional
         Random seed for reproducibility. If None, uses random seed.
-    
+    distribution : string, "Normal"
+        Distribution for LHS
     Returns
     -------
     list of dict
@@ -54,10 +55,18 @@ def generate_lhs_samples(n_samples, mu_burnTime, sig_burnTime, mu_iodineAf, sig_
         np.random.seed(seed)
     
     # Define parameter distributions
-    burnTime_h     = chaospy.Normal(mu_burnTime, sig_burnTime)
-    I135_af        = chaospy.Normal(mu_iodineAf, sig_iodineAf)
-    powerDens_WgHM = chaospy.Normal(mu_powerDens, sig_powerDens)
-    joint_dist     = chaospy.J(burnTime_h, I135_af, powerDens_WgHM)
+    if distribution.lower() == "normal":
+        burnTime_h     = chaospy.Normal(mu_burnTime, sig_burnTime)
+        I135_af        = chaospy.Normal(mu_iodineAf, sig_iodineAf)
+        powerDens_WgHM = chaospy.Normal(mu_powerDens, sig_powerDens)
+        joint_dist     = chaospy.J(burnTime_h, I135_af, powerDens_WgHM)
+    
+    # Define parameter distributions
+    elif distribution.lower() == "uniform":
+        burnTime_h     = chaospy.Uniform(mu_burnTime - sig_burnTime, mu_burnTime + sig_burnTime)
+        I135_af        = chaospy.Uniform(mu_iodineAf - sig_iodineAf, mu_iodineAf + sig_iodineAf)
+        powerDens_WgHM = chaospy.Uniform(mu_powerDens - sig_powerDens, mu_powerDens + sig_powerDens)
+        joint_dist     = chaospy.J(burnTime_h, I135_af, powerDens_WgHM)
     
     # Generate LHS samples
     lhs_samples = joint_dist.sample(n_samples, rule='latin_hypercube')
@@ -238,20 +247,32 @@ def main():
     """Main execution function."""
     # Define parameter distributions for Xenon-135 transient
     mu_burnTime     = 10.0   # hours
-    sig_burnTime    = 3.0    # hours
+    sig_burnTime    = 4.0    # hours
     mu_iodineAf     = 5e-7   # atom fraction
-    sigma_iodineAf  = 1e-7   # atom fraction
-    mu_powerDens    = 40.0   # W/g-HM
-    sigma_powerDens = 15.0   # W/g-HM
-    n_samples       = 200
+    sigma_iodineAf  = 2e-7   # atom fraction
+    mu_powerDens    = 30.0   # W/g-HM
+    sigma_powerDens = 20.0   # W/g-HM
+    n_samples       = 20
+    distribution    = "uniform"
     seed            = 42
+    
+    # """Main execution function."""
+    # # Define parameter distributions for Xenon-135 transient
+    # mu_burnTime     = 10.0   # hours
+    # sig_burnTime    = 3.0    # hours
+    # mu_iodineAf     = 5e-7   # atom fraction
+    # sigma_iodineAf  = 1e-7   # atom fraction
+    # mu_powerDens    = 40.0   # W/g-HM
+    # sigma_powerDens = 15.0   # W/g-HM
+    # n_samples       = 200
+    # seed            = 42
     
     # Set random seed for reproducibility (set to None for random behavior)
     random_seed = seed
     
     # Define output path
     outpath = (
-        f"./data/xenon_N{n_samples}_time{mu_burnTime:.1f}_{sig_burnTime:.1f}"
+        f"./data/{distribution}.{n_samples}_time{mu_burnTime:.1f}_{sig_burnTime:.1f}"
         f"_I135_{mu_iodineAf:.1e}_{sigma_iodineAf:.1e}"
         f"_power{mu_powerDens:.1f}_{sigma_powerDens:.1f}.pkl"
     )

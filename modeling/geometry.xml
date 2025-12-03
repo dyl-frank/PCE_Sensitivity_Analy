@@ -1,5 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<geometry>
-  <cell id="389" material="1" region="-389" universe="389"/>
-  <surface id="389" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 4.5"/>
-</geometry>

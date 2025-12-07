@@ -269,9 +269,7 @@ def main():
     
     # Generate samples
     print(f"Generating {n_samples} LHS samples (seed={random_seed})...")
-    samples = generate_lhs_samples(
-        n_samples, avg_age, sig_age, avg_frac_240, sig_frac_240, avg_dens, sig_dens, seed=random_seed
-    )
+    samples = generate_lhs_samples(n_samples, avg_age, sig_age, avg_frac_240, sig_frac_240, avg_dens, sig_dens, seed=random_seed)
     
     # Filter samples
     filtered_samples = filter_samples(samples)

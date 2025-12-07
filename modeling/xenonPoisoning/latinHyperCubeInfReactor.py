@@ -179,7 +179,7 @@ def run_openmc_from_sample(sample, chain_file="chain_endfb80_sfr.xml"):
     # Create an initial uniform spatial source distribution over fissionable zones
     bounds = [-0.62992, -0.62992, -1, 0.62992, 0.62992, 1]
     uniform_dist = openmc.stats.Box(bounds[:3], bounds[3:], only_fissionable=True)
-    settings.source = openmc.source.Source(space=uniform_dist)
+    settings.source = openmc.source.IndependentSource(space=uniform_dist)
     
     # ///////////
     # DEPLETION

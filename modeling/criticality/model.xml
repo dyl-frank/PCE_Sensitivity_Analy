@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <model>
   <materials>
-    <material depletable="true" id="3" name="Core">
+    <material depletable="true" id="59" name="Core">
       <density units="sum"/>
       <nuclide ao="0.036697" name="Pu239"/>
       <nuclide ao="0.00187" name="Pu240"/>
@@ -9,7 +9,7 @@
       <nuclide ao="0.0008868935399999999" name="Ga69"/>
       <nuclide ao="0.00058860646" name="Ga71"/>
     </material>
-    <material depletable="true" id="4" name="Reflector">
+    <material depletable="true" id="60" name="Reflector">
       <density units="sum"/>
       <nuclide ao="2.6438e-06" name="U234"/>
       <nuclide ao="0.0003461" name="U235"/>
@@ -17,10 +17,10 @@
     </material>
   </materials>
   <geometry>
-    <cell id="3" material="3" name="Pu sphere" region="-3" universe="2"/>
-    <cell id="4" material="4" name="U reflector" region="3 -4" universe="2"/>
-    <surface coeffs="0.0 0.0 0.0 5.500505435968847" id="3" type="sphere"/>
-    <surface boundary="vacuum" coeffs="0.0 0.0 0.0 25.53958900407753" id="4" type="sphere"/>
+    <cell id="59" material="59" name="Pu sphere" region="-59" universe="30"/>
+    <cell id="60" material="60" name="U reflector" region="59 -60" universe="30"/>
+    <surface coeffs="0.0 0.0 0.0 3.755546086757037" id="59" type="sphere"/>
+    <surface boundary="vacuum" coeffs="0.0 0.0 0.0 21.330957264610625" id="60" type="sphere"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>

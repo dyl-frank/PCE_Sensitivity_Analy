@@ -198,10 +198,10 @@ def main():
     sig_m_pu_kg = mu_m_pu_kg * 0.1 # kg
     mu_m_u_kg = 1100.73  # Estimated mass from envelope calculation (kg)
     sig_m_u_kg = mu_m_u_kg * 0.1 # kg
-    n_samples = 3
+    n_samples = 30
 
     # Set random seed for reproducibility (set to 42 for N=300 and 52 for N=30)
-    random_seed = 42
+    random_seed = 62
 
     # Define output path
     outpath = (

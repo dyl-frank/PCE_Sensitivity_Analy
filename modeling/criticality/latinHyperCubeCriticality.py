@@ -16,7 +16,7 @@ import numpy as np
 import openmc
 
 
-def generate_lhs_samples_samples(n_samples, mu_r_pu_cm, sig_r_pu_cm, mu_r_u_cm, sig_r_u_cm, mu_m_pu_kg, sig_m_pu_kg, mu_m_u_kg, sig_m_u_kg, seed=None):
+def generate_lhs_samples(n_samples, mu_r_pu_cm, sig_r_pu_cm, mu_r_u_cm, sig_r_u_cm, mu_m_pu_kg, sig_m_pu_kg, mu_m_u_kg, sig_m_u_kg, seed=None):
     """
     Generate Latin Hypercube Samples for uncertainty quantification.
 
@@ -214,7 +214,7 @@ def main():
 
     # Generate samples
     print(f"Generating {n_samples} lhs_samples samples for PU-MET-FAST-006 (seed={random_seed})...")
-    samples = generate_lhs_samples_samples(n_samples, mu_r_pu_cm, sig_r_pu_cm, mu_r_u_cm, sig_r_u_cm, mu_m_pu_kg, sig_m_pu_kg, mu_m_u_kg, sig_m_u_kg, seed=random_seed)
+    samples = generate_lhs_samples(n_samples, mu_r_pu_cm, sig_r_pu_cm, mu_r_u_cm, sig_r_u_cm, mu_m_pu_kg, sig_m_pu_kg, mu_m_u_kg, sig_m_u_kg, seed=random_seed)
 
     # Filter samples
     filtered_samples = filter_samples(samples)

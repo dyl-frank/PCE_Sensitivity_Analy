@@ -1,0 +1,9 @@
+*.xml
+*.tex
+*.pdf
+*.h5
+statepoint.*
+summary.h5
+tallies.out
+depletion_results.h5
+__pycache__/
